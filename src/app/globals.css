@@ -1,8 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   NoraOS Theme - Tailwind v4 CSS-first configuration
+   Replaces the old tailwind.config.ts
+   ============================================================ */
+
+@theme {
+  /* Nora's calming palette - soft pastels that don't overstimulate */
+  --color-nora-lavender: #E8D5F5;
+  --color-nora-lavender-deep: #C9A4E0;
+  --color-nora-sky: #D4EAFC;
+  --color-nora-sky-deep: #A8D4F7;
+  --color-nora-mint: #D0F0E0;
+  --color-nora-mint-deep: #A0DFC0;
+  --color-nora-peach: #FCE4D6;
+  --color-nora-peach-deep: #F5C6A8;
+  --color-nora-sunshine: #FFF3D4;
+  --color-nora-sunshine-deep: #FFE49C;
+  --color-nora-blush: #FFD6E0;
+  --color-nora-blush-deep: #FFB3C6;
+  --color-nora-cream: #FFF9F0;
+  --color-nora-cloud: #F5F0FF;
+  --color-nora-night: #2D2640;
+  --color-nora-text: #3D3552;
+  --color-nora-text-light: #6B6280;
+
+  /* Font families */
+  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-body: "Nunito", sans-serif;
+
+  /* Border radius */
+  --radius-bubbly: 1.5rem;
+  --radius-cloud: 2rem;
+
+  /* Box shadows */
+  --shadow-soft: 0 4px 20px rgba(200, 180, 220, 0.3);
+  --shadow-glow: 0 0 20px rgba(200, 180, 220, 0.4);
+  --shadow-card: 0 8px 30px rgba(200, 180, 220, 0.2);
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-wiggle: wiggle 1s ease-in-out;
+  --animate-pop: pop 0.3s ease-out;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ============================================================
+   Base styles
+   ============================================================ */
 
 @layer base {
   html {
@@ -14,80 +90,85 @@
   }
 }
 
-@layer components {
-  .nora-card {
-    @apply bg-white rounded-cloud shadow-card p-6 transition-all duration-300;
-  }
+/* ============================================================
+   Component styles
+   ============================================================ */
 
-  .nora-card:hover {
-    @apply shadow-glow;
-  }
+@utility nora-card {
+  @apply bg-white rounded-cloud shadow-card p-6 transition-all duration-300;
+}
 
-  .nora-btn {
-    @apply px-6 py-3 rounded-bubbly font-display font-semibold transition-all duration-200 transform;
-  }
+@utility nora-btn {
+  @apply px-6 py-3 rounded-bubbly font-display font-semibold transition-all duration-200 transform;
+}
 
-  .nora-btn:hover {
-    @apply scale-105;
-  }
+@utility nora-btn-primary {
+  @apply nora-btn bg-nora-lavender-deep text-white hover:bg-purple-400;
+}
 
-  .nora-btn:active {
-    @apply scale-95;
-  }
+@utility nora-btn-success {
+  @apply nora-btn bg-nora-mint-deep text-green-800 hover:bg-green-300;
+}
 
-  .nora-btn-primary {
-    @apply nora-btn bg-nora-lavender-deep text-white hover:bg-purple-400;
-  }
+@utility nora-btn-danger {
+  @apply nora-btn bg-nora-blush-deep text-red-800 hover:bg-red-300;
+}
 
-  .nora-btn-success {
-    @apply nora-btn bg-nora-mint-deep text-green-800 hover:bg-green-300;
-  }
+@utility nora-btn-ghost {
+  @apply nora-btn bg-transparent text-nora-text-light hover:bg-nora-lavender/30;
+}
 
-  .nora-btn-danger {
-    @apply nora-btn bg-nora-blush-deep text-red-800 hover:bg-red-300;
-  }
+@utility nora-input {
+  @apply w-full px-4 py-3 rounded-bubbly border-2 border-nora-lavender/30 bg-white font-body
+  focus:outline-hidden focus:border-nora-lavender-deep focus:ring-2 focus:ring-nora-lavender/20
+  transition-all duration-200;
+}
 
-  .nora-btn-ghost {
-    @apply nora-btn bg-transparent text-nora-text-light hover:bg-nora-lavender/30;
-  }
+@utility nora-select {
+  @apply nora-input appearance-none cursor-pointer;
+}
 
-  .nora-input {
-    @apply w-full px-4 py-3 rounded-bubbly border-2 border-nora-lavender/30 bg-white font-body
-    focus:outline-none focus:border-nora-lavender-deep focus:ring-2 focus:ring-nora-lavender/20
-    transition-all duration-200;
-  }
+.nora-card:hover {
+  @apply shadow-glow;
+}
 
-  .nora-select {
-    @apply nora-input appearance-none cursor-pointer;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B6280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 20px;
-    padding-right: 40px;
-  }
+.nora-btn:hover {
+  @apply scale-105;
+}
 
-  .progress-ring {
-    transition: stroke-dashoffset 0.5s ease-out;
-  }
+.nora-btn:active {
+  @apply scale-95;
+}
 
-  .task-complete-celebration {
-    animation: pop 0.3s ease-out, wiggle 0.5s ease-in-out 0.3s;
-  }
+.nora-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B6280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
 
-  /* Scrollbar styling for a softer look */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
+.progress-ring {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
 
-  ::-webkit-scrollbar-track {
-    @apply bg-nora-cream rounded-full;
-  }
+.task-complete-celebration {
+  animation: pop 0.3s ease-out, wiggle 0.5s ease-in-out 0.3s;
+}
 
-  ::-webkit-scrollbar-thumb {
-    @apply bg-nora-lavender rounded-full;
-  }
+/* Scrollbar styling for a softer look */
+::-webkit-scrollbar {
+  width: 8px;
+}
 
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-nora-lavender-deep;
-  }
+::-webkit-scrollbar-track {
+  @apply bg-nora-cream rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-nora-lavender rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-nora-lavender-deep;
 }
