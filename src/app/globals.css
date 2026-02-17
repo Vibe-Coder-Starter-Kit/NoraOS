@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  body {
+    @apply bg-nora-cream text-nora-text;
+  }
+}
+
+@layer components {
+  .nora-card {
+    @apply bg-white rounded-cloud shadow-card p-6 transition-all duration-300;
+  }
+
+  .nora-card:hover {
+    @apply shadow-glow;
+  }
+
+  .nora-btn {
+    @apply px-6 py-3 rounded-bubbly font-display font-semibold transition-all duration-200 transform;
+  }
+
+  .nora-btn:hover {
+    @apply scale-105;
+  }
+
+  .nora-btn:active {
+    @apply scale-95;
+  }
+
+  .nora-btn-primary {
+    @apply nora-btn bg-nora-lavender-deep text-white hover:bg-purple-400;
+  }
+
+  .nora-btn-success {
+    @apply nora-btn bg-nora-mint-deep text-green-800 hover:bg-green-300;
+  }
+
+  .nora-btn-danger {
+    @apply nora-btn bg-nora-blush-deep text-red-800 hover:bg-red-300;
+  }
+
+  .nora-btn-ghost {
+    @apply nora-btn bg-transparent text-nora-text-light hover:bg-nora-lavender/30;
+  }
+
+  .nora-input {
+    @apply w-full px-4 py-3 rounded-bubbly border-2 border-nora-lavender/30 bg-white font-body
+    focus:outline-none focus:border-nora-lavender-deep focus:ring-2 focus:ring-nora-lavender/20
+    transition-all duration-200;
+  }
+
+  .nora-select {
+    @apply nora-input appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B6280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+  }
+
+  .progress-ring {
+    transition: stroke-dashoffset 0.5s ease-out;
+  }
+
+  .task-complete-celebration {
+    animation: pop 0.3s ease-out, wiggle 0.5s ease-in-out 0.3s;
+  }
+
+  /* Scrollbar styling for a softer look */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-nora-cream rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-nora-lavender rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-nora-lavender-deep;
+  }
+}
